@@ -41,6 +41,7 @@ import {
   saveSnowflakeConnectionSchema,
   saveVercelConnectionSchema,
   timePeriodFilterSchema,
+  PERSONAL_ACCENT_THEMES,
   PERSONAL_COLOR_THEMES,
 } from '@/types';
 
@@ -1217,12 +1218,14 @@ export const appRouter = createRouter({
         z
           .object({
             colorTheme: z.enum(PERSONAL_COLOR_THEMES).optional(),
+            accentTheme: z.enum(PERSONAL_ACCENT_THEMES).optional(),
             narrationMode: z.boolean().optional(),
             showDebugUI: z.boolean().optional(),
           })
           .refine(
             (input) =>
               input.colorTheme !== undefined ||
+              input.accentTheme !== undefined ||
               input.narrationMode !== undefined ||
               input.showDebugUI !== undefined,
             {

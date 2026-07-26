@@ -43,6 +43,10 @@ function mergeResultForUpdatedFields(
       updates.colorTheme === undefined
         ? mergedPreferences.colorTheme
         : result.colorTheme,
+    accentTheme:
+      updates.accentTheme === undefined
+        ? mergedPreferences.accentTheme
+        : result.accentTheme,
     narrationMode:
       updates.narrationMode === undefined
         ? mergedPreferences.narrationMode
@@ -71,6 +75,11 @@ function rollbackUpdatedFields(
       mergedPreferences.colorTheme === optimisticPreferences.colorTheme
         ? previousPreferences.colorTheme
         : mergedPreferences.colorTheme,
+    accentTheme:
+      updates.accentTheme !== undefined &&
+      mergedPreferences.accentTheme === optimisticPreferences.accentTheme
+        ? previousPreferences.accentTheme
+        : mergedPreferences.accentTheme,
     narrationMode:
       updates.narrationMode !== undefined &&
       mergedPreferences.narrationMode === optimisticPreferences.narrationMode

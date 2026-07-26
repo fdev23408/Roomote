@@ -7,6 +7,7 @@ const { personalPreferencesState, usePersonalPreferencesMock, userState } =
     const personalPreferencesState = {
       preferences: {
         colorTheme: 'system' as PersonalColorTheme,
+        accentTheme: 'green',
         narrationMode: false,
         showDebugUI: false,
       },
@@ -54,6 +55,7 @@ describe('useShowDebugUI', () => {
     userState.user.featureFlags.ShowDebugUISetting = true;
     personalPreferencesState.preferences = {
       colorTheme: 'system' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     };
@@ -98,6 +100,7 @@ describe('useShowDebugUI', () => {
   it('exposes debug UI when the flag and preference are both enabled', () => {
     personalPreferencesState.preferences = {
       colorTheme: 'system' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: true,
     };

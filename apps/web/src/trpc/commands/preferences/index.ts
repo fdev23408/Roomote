@@ -5,6 +5,7 @@ import type { UserAuthSuccess } from '@/types';
 import { userHasCredentialAccount } from '@/lib/server/user-management';
 import {
   DEFAULT_PERSONAL_PREFERENCES,
+  isPersonalAccentTheme,
   isPersonalColorTheme,
   type PersonalPreferences,
   type PersonalPreferencesUpdate,
@@ -32,6 +33,9 @@ function normalizePersonalPreferences(
     colorTheme: isPersonalColorTheme(metadata.color_theme)
       ? metadata.color_theme
       : DEFAULT_PERSONAL_PREFERENCES.colorTheme,
+    accentTheme: isPersonalAccentTheme(metadata.accent_theme)
+      ? metadata.accent_theme
+      : DEFAULT_PERSONAL_PREFERENCES.accentTheme,
     narrationMode:
       typeof metadata.narration_mode === 'boolean'
         ? metadata.narration_mode
@@ -79,6 +83,10 @@ export async function updatePersonalPreferencesCommand(
 
   if (input.colorTheme !== undefined) {
     nextMetadataRecord.color_theme = input.colorTheme;
+  }
+
+  if (input.accentTheme !== undefined) {
+    nextMetadataRecord.accent_theme = input.accentTheme;
   }
 
   if (input.narrationMode !== undefined) {

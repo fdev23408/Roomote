@@ -2,6 +2,17 @@ import { renderHook } from '@testing-library/react';
 
 type PersonalPreferences = {
   colorTheme: 'light' | 'dark' | 'system';
+  accentTheme:
+    | 'green'
+    | 'blue'
+    | 'red'
+    | 'purple'
+    | 'orange'
+    | 'teal'
+    | 'pink'
+    | 'cyan'
+    | 'indigo'
+    | 'amber';
   narrationMode: boolean;
   showDebugUI: boolean;
 };
@@ -53,6 +64,7 @@ const {
   queryState: {
     data: {
       colorTheme: 'system',
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     } as PersonalPreferences | undefined,
@@ -112,6 +124,7 @@ describe('usePersonalPreferences', () => {
     vi.clearAllMocks();
     queryState.data = {
       colorTheme: 'system',
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     };
@@ -119,6 +132,7 @@ describe('usePersonalPreferences', () => {
     queryClientMock.cancelQueries.mockResolvedValue(undefined);
     queryClientMock.getQueryData.mockReturnValue({
       colorTheme: 'system',
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     });
@@ -127,6 +141,7 @@ describe('usePersonalPreferences', () => {
   it('exposes the current personal preferences from the query', () => {
     queryState.data = {
       colorTheme: 'dark',
+      accentTheme: 'blue',
       narrationMode: true,
       showDebugUI: true,
     };
@@ -135,6 +150,7 @@ describe('usePersonalPreferences', () => {
 
     expect(result.current.preferences).toEqual({
       colorTheme: 'dark',
+      accentTheme: 'blue',
       narrationMode: true,
       showDebugUI: true,
     });
@@ -148,6 +164,7 @@ describe('usePersonalPreferences', () => {
 
     expect(result.current.preferences).toEqual({
       colorTheme: 'system',
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     });
@@ -177,6 +194,7 @@ describe('usePersonalPreferences', () => {
       preferencesQueryKey,
       {
         colorTheme: 'dark',
+        accentTheme: 'green',
         narrationMode: false,
         showDebugUI: false,
       },
@@ -185,6 +203,7 @@ describe('usePersonalPreferences', () => {
     options.onSuccess?.(
       {
         colorTheme: 'dark',
+        accentTheme: 'green',
         narrationMode: false,
         showDebugUI: false,
       },
@@ -194,6 +213,7 @@ describe('usePersonalPreferences', () => {
     options.onSettled?.(
       {
         colorTheme: 'dark',
+        accentTheme: 'green',
         narrationMode: false,
         showDebugUI: false,
       },
@@ -209,11 +229,13 @@ describe('usePersonalPreferences', () => {
     expect(
       updateCall?.[1]({
         colorTheme: 'dark',
+        accentTheme: 'blue',
         narrationMode: true,
         showDebugUI: true,
       }),
     ).toEqual({
       colorTheme: 'dark',
+      accentTheme: 'blue',
       narrationMode: true,
       showDebugUI: true,
     });
@@ -225,6 +247,7 @@ describe('usePersonalPreferences', () => {
   it('rolls back the optimistic cache update and shows an error when the mutation fails', async () => {
     queryClientMock.getQueryData.mockReturnValue({
       colorTheme: 'light',
+      accentTheme: 'green',
       narrationMode: true,
       showDebugUI: true,
     });
@@ -252,11 +275,13 @@ describe('usePersonalPreferences', () => {
     expect(
       rollbackCall?.[1]({
         colorTheme: 'system',
+        accentTheme: 'green',
         narrationMode: false,
         showDebugUI: false,
       }),
     ).toEqual({
       colorTheme: 'light',
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     });
@@ -284,6 +309,7 @@ describe('usePersonalPreferences', () => {
     options.onSuccess?.(
       {
         colorTheme: 'dark',
+        accentTheme: 'green',
         narrationMode: false,
         showDebugUI: false,
       },
@@ -297,11 +323,13 @@ describe('usePersonalPreferences', () => {
     expect(
       successCall?.[1]({
         colorTheme: 'dark',
+        accentTheme: 'blue',
         narrationMode: true,
         showDebugUI: true,
       }),
     ).toEqual({
       colorTheme: 'dark',
+      accentTheme: 'blue',
       narrationMode: true,
       showDebugUI: true,
     });
@@ -329,13 +357,167 @@ describe('usePersonalPreferences', () => {
     expect(
       rollbackCall?.[1]({
         colorTheme: 'dark',
+        accentTheme: 'blue',
         narrationMode: true,
         showDebugUI: true,
       }),
     ).toEqual({
       colorTheme: 'system',
+      accentTheme: 'blue',
       narrationMode: true,
       showDebugUI: true,
+    });
+  });
+
+  it('optimistically updates accent theme', async () => {
+    renderHook(() => usePersonalPreferences());
+    const options = getMutationOptions();
+    const variables = {
+      accentTheme: 'blue',
+    } as const satisfies PersonalPreferencesUpdate;
+
+    const context = await options.onMutate?.(variables);
+
+    expect(queryClientMock.setQueryData).toHaveBeenCalledWith(
+      preferencesQueryKey,
+      {
+        colorTheme: 'system',
+        accentTheme: 'blue',
+        narrationMode: false,
+        showDebugUI: false,
+      },
+    );
+
+    options.onSuccess?.(
+      {
+        colorTheme: 'system',
+        accentTheme: 'blue',
+        narrationMode: false,
+        showDebugUI: false,
+      },
+      variables,
+      context,
+    );
+  });
+
+  it('accent-only rollback preserves other fields', async () => {
+    queryClientMock.getQueryData.mockReturnValue({
+      colorTheme: 'dark',
+      accentTheme: 'blue',
+      narrationMode: true,
+      showDebugUI: false,
+    });
+
+    renderHook(() =>
+      usePersonalPreferences({
+        errorMessage: 'Failed to update accent theme.',
+      }),
+    );
+    const options = getMutationOptions();
+    const variables = {
+      accentTheme: 'red',
+    } as const satisfies PersonalPreferencesUpdate;
+    const mutationError = new Error('network');
+
+    const context = await options.onMutate?.(variables);
+
+    options.onError?.(mutationError, variables, context);
+
+    const rollbackCall = queryClientMock.setQueryData.mock.calls.at(-1);
+
+    expect(
+      rollbackCall?.[1]({
+        colorTheme: 'dark',
+        accentTheme: 'red',
+        narrationMode: true,
+        showDebugUI: false,
+      }),
+    ).toEqual({
+      colorTheme: 'dark',
+      accentTheme: 'blue',
+      narrationMode: true,
+      showDebugUI: false,
+    });
+  });
+
+  it('concurrent accent and color-mode updates do not clobber each other', async () => {
+    renderHook(() => usePersonalPreferences());
+    const options = getMutationOptions();
+    const colorUpdate = {
+      colorTheme: 'dark',
+    } as const satisfies PersonalPreferencesUpdate;
+    const accentUpdate = {
+      accentTheme: 'blue',
+    } as const satisfies PersonalPreferencesUpdate;
+
+    const _colorContext = await options.onMutate?.(colorUpdate);
+    await options.onMutate?.(accentUpdate);
+
+    options.onSuccess?.(
+      {
+        colorTheme: 'dark',
+        accentTheme: 'green',
+        narrationMode: false,
+        showDebugUI: false,
+      },
+      colorUpdate,
+    );
+
+    const successCall = queryClientMock.setQueryData.mock.calls.at(-1);
+
+    expect(
+      successCall?.[1]({
+        colorTheme: 'dark',
+        accentTheme: 'blue',
+        narrationMode: false,
+        showDebugUI: false,
+      }),
+    ).toEqual({
+      colorTheme: 'dark',
+      accentTheme: 'blue',
+      narrationMode: false,
+      showDebugUI: false,
+    });
+  });
+
+  it('stale accent response does not overwrite newer color-mode field', async () => {
+    renderHook(() => usePersonalPreferences());
+    const options = getMutationOptions();
+    const colorUpdate = {
+      colorTheme: 'dark',
+    } as const satisfies PersonalPreferencesUpdate;
+    const accentUpdate = {
+      accentTheme: 'blue',
+    } as const satisfies PersonalPreferencesUpdate;
+
+    await options.onMutate?.(colorUpdate);
+    const accentContext = await options.onMutate?.(accentUpdate);
+
+    options.onSuccess?.(
+      {
+        colorTheme: 'system',
+        accentTheme: 'blue',
+        narrationMode: false,
+        showDebugUI: false,
+      },
+      accentUpdate,
+      accentContext,
+    );
+
+    const successCall = queryClientMock.setQueryData.mock.calls.at(-1);
+
+    expect(
+      successCall?.[1]({
+        colorTheme: 'dark',
+        accentTheme: 'blue',
+        narrationMode: false,
+        showDebugUI: false,
+      }),
+    ).toEqual({
+      colorTheme: 'dark',
+      accentTheme: 'blue',
+      narrationMode: false,
+      showDebugUI: false,
     });
   });
 });

@@ -6,6 +6,7 @@ const { personalPreferencesState } = vi.hoisted(() => ({
   personalPreferencesState: {
     preferences: {
       colorTheme: 'system' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     },
@@ -26,6 +27,7 @@ describe('useNarrationMode', () => {
     vi.clearAllMocks();
     personalPreferencesState.preferences = {
       colorTheme: 'system' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     };
@@ -36,6 +38,7 @@ describe('useNarrationMode', () => {
   it('exposes the current narration-mode state from the shared preferences hook', () => {
     personalPreferencesState.preferences = {
       colorTheme: 'dark' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: true,
       showDebugUI: false,
     };

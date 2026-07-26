@@ -5,7 +5,10 @@ import { BookMarked, LogOut, Avatar } from '@/components/system';
 import { useUser } from '@/hooks/useUser';
 import { authClient } from '@/lib/auth-client';
 import { DOCS_BASE_URL } from '@/lib/docs';
-import { PERSONAL_THEME_STORAGE_KEY } from '@/types/preferences';
+import {
+  PERSONAL_ACCENT_THEME_STORAGE_KEY,
+  PERSONAL_THEME_STORAGE_KEY,
+} from '@/types/preferences';
 import { cn } from '@/lib/utils';
 
 import {
@@ -58,6 +61,7 @@ function SignedInUserMenu({
 }) {
   const handleSignOut = async () => {
     window.localStorage.removeItem(PERSONAL_THEME_STORAGE_KEY);
+    window.localStorage.removeItem(PERSONAL_ACCENT_THEME_STORAGE_KEY);
     await authClient.signOut({
       fetchOptions: {
         onSuccess: () => {

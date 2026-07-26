@@ -6,6 +6,7 @@ const { personalPreferencesState } = vi.hoisted(() => ({
   personalPreferencesState: {
     preferences: {
       colorTheme: 'system' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     },
@@ -34,6 +35,7 @@ describe('useColorTheme', () => {
     vi.clearAllMocks();
     personalPreferencesState.preferences = {
       colorTheme: 'system' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: false,
       showDebugUI: false,
     };
@@ -44,6 +46,7 @@ describe('useColorTheme', () => {
   it('exposes the current color theme from the shared preferences hook', () => {
     personalPreferencesState.preferences = {
       colorTheme: 'dark' as PersonalColorTheme,
+      accentTheme: 'green',
       narrationMode: true,
       showDebugUI: false,
     };
